@@ -11,4 +11,4 @@ Welcome to the smartstepper wiki!
   - description https://code.google.com/p/nrf51822-bleeh/wiki/4_First_Bluetooth_Low_Energy_application#The_Led_Button_application
   - android app https://github.com/yamukha/BLE-NRF51822-LBS-ANDROID
   - firmware https://github.com/NordicSemiconductor/nrf51-ble-app-lbs
-
+- S110, S120, S130 https://www.nordicsemi.com/eng/Products/nRF51-Series-SoC

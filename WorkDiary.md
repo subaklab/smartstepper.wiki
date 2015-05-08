@@ -4,3 +4,7 @@
 - UART를 이용한 prototype
  - nrf에서 제공하는 UART 앱이 있으므로 이를 이용해서 stepper의 count를 내보내면 되지 않을까 생각했음.
  - device쪽의 동작 구현 확인
+- Nexus 4 BLE 인식 문제
+ - BLE pairing에 문제가 있음.
+ - Nexus 4에 태국 심카드 꽂아두어서 생김 문제로 보임 -> 심카드 빼고 정상동작
+ - iOS, Nexus 7에서는 정상 동작 -> 다양한 기기에서 테스트가 필요함. 단말기에 문제가 있을 수도 있음.

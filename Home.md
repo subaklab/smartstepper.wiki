@@ -1,2 +1,2 @@
-- [[WorkDiary|WorkDiary]]
+- [[작업일지|WorkDiary]]
 - [[nrf51822개발환경|nrf51822DevelopmentEnvironment]]

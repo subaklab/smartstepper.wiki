@@ -1,5 +1,5 @@
-Welcome to the smartstepper wiki!
-
+- [[WorkDiary|WorkDiary]]
+- [[nrf51822개발환경|nrf51822DevelopmentEnvironment]]
 
 # nrf51822 development environment
 

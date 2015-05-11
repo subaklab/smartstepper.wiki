@@ -13,10 +13,9 @@
 
 ## Compile
  * (SDK location)\nrf51822\Source\templates\gcc\Makefile.posix
-> GNU_INSTALL_ROOT := /usr/local/gcc-arm-none-eabi-4_8-2014q2
-> GNU_VERSION := 4.8.3
-> GNU_PREFIX := arm-none-eabi
-> 
+  > GNU_INSTALL_ROOT := /usr/local/gcc-arm-none-eabi-4_8-2014q2
+  > GNU_VERSION := 4.8.3
+  > GNU_PREFIX := arm-none-eabi
 
  * test
   * Heart Rate Monitor application ((SDK location)/nrf51822/Board/pca10001/s110/ble_app_hrs)

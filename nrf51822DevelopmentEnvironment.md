@@ -9,3 +9,4 @@
   - android app https://github.com/yamukha/BLE-NRF51822-LBS-ANDROID
   - firmware https://github.com/NordicSemiconductor/nrf51-ble-app-lbs
 - S110, S120, S130 https://www.nordicsemi.com/eng/Products/nRF51-Series-SoC
+- [[Mac에서 Build환경|https://devzone.nordicsemi.com/blogs/22/getting-started-with-nrf51-development-on-mac-os-x/]]

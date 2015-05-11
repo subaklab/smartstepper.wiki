@@ -1,6 +1,6 @@
 ## 환경 설정
  * nRF51-SDK-Zip
-  * http://www.nordicsemi.com/eng/Products/Bluetooth-Smart-Bluetooth-low-energy/nRF51822
+  * https://developer.nordicsemi.com/nRF51_SDK/
  * S110-SD-v7
   * 위와 같은 페이지에 있음.
  * GCC ARM Embedded

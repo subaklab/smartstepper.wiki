@@ -19,8 +19,8 @@
 
  * test
   * Heart Rate Monitor application ( (SDK location)/nrf51822/Board/pca10001/s110/ble_app_hrs )
-     > ~ em$ cd <SDK location>/nrf51822/Board/pca10001/s110/ble_app_hrs/gcc
-     > gcc em$ make -f ble_app_hrs.Makefile all
+     > * ~ em$ cd <SDK location>/nrf51822/Board/pca10001/s110/ble_app_hrs/gcc
+     > * gcc em$ make -f ble_app_hrs.Makefile all
 
 ## Flash
  * S110 .hex 파일 

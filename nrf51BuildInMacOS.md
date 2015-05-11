@@ -25,11 +25,10 @@
 
 ## Flash
  * S110 .hex 파일 
-> _build em$ JLinkExe -device nrf51822_xxaa -if swd -speed 4000
-> [...]
-> J-Link>loadbin s110_nrf51822_7.0.0_softdevice.bin 0
-> J-Link>loadbin ble_app_hrs_s110_xxaa.hex 0x16000
-> J-Link>r
-> J-Link>g
-> J-Link>exit
-> 
+     > _build em$ JLinkExe -device nrf51822_xxaa -if swd -speed 4000
+     > [...]
+     > J-Link>loadbin s110_nrf51822_7.0.0_softdevice.bin 0
+     > J-Link>loadbin ble_app_hrs_s110_xxaa.hex 0x16000
+     > J-Link>r
+     > J-Link>g
+     > J-Link>exit

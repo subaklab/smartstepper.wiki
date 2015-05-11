@@ -2,8 +2,10 @@
  * nRF51-SDK-Zip
   * http://www.nordicsemi.com/eng/Products/Bluetooth-Smart-Bluetooth-low-energy/nRF51822
  * S110-SD-v7
+  * 위와 같은 페이지에 있음.
  * GCC ARM Embedded
   * https://launchpad.net/gcc-arm-embedded
+  * https://launchpad.net/gcc-arm-embedded/+download
   * ex) gcc-arm-none-eabi-4_8-2014q2-20140609-mac
   * /usr/local/ 에 압축풀기
  * J-Link Software for Mac

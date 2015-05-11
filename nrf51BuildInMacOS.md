@@ -13,9 +13,9 @@
 
 ## Compile
 * (SDK location)\nrf51822\Source\templates\gcc\Makefile.posix
-  > * GNU_INSTALL_ROOT := /usr/local/gcc-arm-none-eabi-4_8-2014q2
-  > * GNU_VERSION := 4.8.3
-  > * GNU_PREFIX := arm-none-eabi
+    > * GNU_INSTALL_ROOT := /usr/local/gcc-arm-none-eabi-4_8-2014q2
+    > * GNU_VERSION := 4.8.3
+    > * GNU_PREFIX := arm-none-eabi
 * SDK8.1에서는 ../nRF51_SDK_8.1.0_b6ed55f/components/toolchain/gcc
 
 * test

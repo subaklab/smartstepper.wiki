@@ -12,7 +12,7 @@
   - Link Layer master. peer와 다양한 연결할 수 있는 역할. central role는 항상 연결시 시작하는 역할. 
   - computing파워가 필요해서 핸드폰이 이 역할을 담당한다. 
  - Peripheral
-  - Link Layer slave. advertising packet을 이용해서 central이 자신을 찾도록 하는 역할
+  - Link Layer slave. advertising packet을 보내서 central이 연결되도록 하는 역할
 
 
 

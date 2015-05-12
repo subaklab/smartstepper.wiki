@@ -1,0 +1,11 @@
+GATT
+- Client 
+ - ATT client.
+ - server에게 request를 보내고 response받음.
+ - GATT client는 reponse를 받기 전에 server에 대한 정보를 알 수 없음
+ - service discovery후에 서버로부터 attribute를 읽거나 쓰기 시작, server가 보낸 초기화 업데이트 가능
+- Server
+ - ATT server
+ - client으로부터 request 받음
+ - client에 유효한 user data를 저장하고 만드는 역할. attribute 구성.
+ - 모든 BLE 장치는 적어도 하나의 GATT server를 포함해야만 한다.(client 요청에 대응하기 위해서.)

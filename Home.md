@@ -6,11 +6,6 @@
  - Firmware
   - custom service 만드는 방법
   - custom service를 통해 data 주고 받기
-   `
-import a
-func a() {
-}
-   `
 
 ***
  

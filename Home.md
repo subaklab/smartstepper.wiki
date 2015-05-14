@@ -6,6 +6,15 @@
  - Firmware
   - custom service 만드는 방법
   - custom service를 통해 data 주고 받기
+ - 앞으로 할일
+  - 어떤 모드를 선택할 것인가. GAP? GATT? GAP 숨기는 모드, 
+  - 필요한 기능 (Stepper)
+   - Gpio
+   - Timer
+   - StepperProfile (StepperService(Character: stepCount)))
+   - Firmware Debugger 사용법
+  - nRF51 SDK V8.1
+  - 
 
 ***
  

@@ -1,5 +1,4 @@
-
-BLE Permission
+## BLE Permission
  * BLE 허용
 <uses-permission android:name="android.permission.BLUETOOTH"/>
 <uses-permission android:name="android.permission.BLUETOOTH_ADMIN"/>

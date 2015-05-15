@@ -16,6 +16,17 @@
    - StepperProfile (StepperService(Character: stepCount)))
    - Firmware Debugger 사용법
    - timer, scheduler, event handler, interrupt
+ - NRF_GPIOTE->CONFIG[0] = low->high 될때 만 받는 방법
+  * low power(?)
+
+ - ble_send
+  * sequence
+  * block diagram
+  * custom service (bls_button service 참조)
+  * GAP/GATT
+  * .... 
+  * 
+  
   - 개발환경 통일
     - [[nRF51 SDK V6.1|https://developer.nordicsemi.com/nRF51_SDK/nRF51_SDK_v6.x.x/nrf51_sdk_v6_1_0_b2ec2e6.zip]]
     - [[S110 SoftDevice v7.0|https://www.nordicsemi.com/eng/Products/Bluetooth-Smart-Bluetooth-low-energy/nRF51822-Evaluation-Kit]]

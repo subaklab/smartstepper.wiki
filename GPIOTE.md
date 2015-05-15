@@ -27,7 +27,7 @@
 
   
 
-###  순서
+##  순서
    * APP_GPIOTE_INIT(APP_GPIOTE_MAX_USERS); 호출
    * led_start
     * nrf_gpio_cfg_output(ADVERTISING_LED_PIN_NO);

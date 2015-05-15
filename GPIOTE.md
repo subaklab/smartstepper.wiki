@@ -9,6 +9,7 @@
  * ![LED Toggle Flow](https://raw.githubusercontent.com/subaklab/smartstepper/master/images/wiki/ledtoggleflow.jpg)
  * 200ms마다 led on/off 방법
  * GPIOTE interrupt handler 에서 직접 호출
+
 ## 코드 동작
  * main()
   * gpiote_init()

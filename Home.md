@@ -11,7 +11,7 @@
   - 필요한 기능 (Stepper)
    - [[GPIOTE|GPIOTE]]
      - 초기화, 설정, 사용법, 참고 링크
-   - Timer
+   - [[Timer|Timer]]
      - 초기화, 설정, 사용법, 참고 링크
    - StepperProfile (StepperService(Character: stepCount)))
    - Firmware Debugger 사용법

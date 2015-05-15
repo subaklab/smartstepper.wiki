@@ -10,7 +10,9 @@
   - 어떤 모드를 선택할 것인가. GAP? GATT? GAP 숨기는 모드, 
   - 필요한 기능 (Stepper)
    - Gpio
+     - 초기화, 설정, 사용법, 참고 링크
    - Timer
+     - 초기화, 설정, 사용법, 참고 링크
    - StepperProfile (StepperService(Character: stepCount)))
    - Firmware Debugger 사용법
   - 개발환경 통일

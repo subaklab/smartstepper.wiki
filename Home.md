@@ -14,8 +14,8 @@
    - StepperProfile (StepperService(Character: stepCount)))
    - Firmware Debugger 사용법
   - 개발환경 통일
-   - [[nRF51 SDK V6.1|https://developer.nordicsemi.com/nRF51_SDK/nRF51_SDK_v6.x.x/nrf51_sdk_v6_1_0_b2ec2e6.zip]]
-   - S110 SoftDevice v7.0
+    - [[nRF51 SDK V6.1|https://developer.nordicsemi.com/nRF51_SDK/nRF51_SDK_v6.x.x/nrf51_sdk_v6_1_0_b2ec2e6.zip]]
+    - S110 SoftDevice v7.0
 
 ***
  

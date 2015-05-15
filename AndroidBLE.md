@@ -5,7 +5,7 @@
 <uses-permission android:name="android.permission.BLUETOOTH_ADMIN"/>
 ``` 
 
- * BLE-capable devices only
+ * BLE 지원하는 장치만 동작하도록
 ``` 
 <uses-feature android:name="android.hardware.bluetooth_le" android:required="true"/>
 ``` 
@@ -13,17 +13,16 @@
  * Setup
   * BluetoothAdapter
 ``` 
-// Initializes Bluetooth adapter.
+// BT adapter를 초기화
 final BluetoothManager bluetoothManager =
         (BluetoothManager) getSystemService(Context.BLUETOOTH_SERVICE);
 mBluetoothAdapter = bluetoothManager.getAdapter();
 ``` 
-  * 
+  * BLE Enable
 ``` 
 private BluetoothAdapter mBluetoothAdapter;
 ...
-// Ensures Bluetooth is available on the device and it is enabled. If not,
-// displays a dialog requesting user permission to enable Bluetooth.
+//BT를 enable하는 permission 요구 대화창이 표시되도록 한다.
 if (mBluetoothAdapter == null || !mBluetoothAdapter.isEnabled()) {
     Intent enableBtIntent = new Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE);
     startActivityForResult(enableBtIntent, REQUEST_ENABLE_BT);

@@ -64,3 +64,5 @@ public class DeviceScanActivity extends ListActivity {
 ...
 }
 ``` 
+## 참고
+ * https://developer.android.com/guide/topics/connectivity/bluetooth-le.html

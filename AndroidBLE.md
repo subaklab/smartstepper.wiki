@@ -1,3 +1,14 @@
+## BLE Android 구현
+ * App 구동을 위한 환경 설정
+  * BLE Permission
+  * 초기 셋업
+ * 동작 구현
+   * BLE 장치 찾기
+   * GATT Server에 연결
+   * BLE Attributes 읽기
+   * GATT Noti 받기
+   * Client App 닫기
+
 ## BLE Permission
  * BLE 허용
 ``` 

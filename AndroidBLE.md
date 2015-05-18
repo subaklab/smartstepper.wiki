@@ -30,7 +30,7 @@ final BluetoothManager bluetoothManager =
 mBluetoothAdapter = bluetoothManager.getAdapter();
 ``` 
   * BLE Enable
-``` 
+```java 
 private BluetoothAdapter mBluetoothAdapter;
 ...
 //BT를 enable하는 permission 요구 대화창이 표시되도록 한다.
@@ -40,7 +40,7 @@ if (mBluetoothAdapter == null || !mBluetoothAdapter.isEnabled()) {
 }
 ``` 
 ## BLE 장치 찾기
-``` 
+```java 
 /**
  * Activity for scanning and displaying available BLE devices.
  */
@@ -87,7 +87,7 @@ public class DeviceScanActivity extends ListActivity {
  * Android 예제 파일에서 DeviceControlActivity.java
   * GATT server 연결, 데이터 표시, GATT service와 char 표시
   * server입력에 따라서 BluetoothLeService와 통신한다. (Android BLE API를 통해서)
-``` 
+```java 
 // A service that interacts with the BLE device via the Android BLE API.
 public class BluetoothLeService extends Service {
     private final static String TAG = BluetoothLeService.class.getSimpleName();
@@ -166,7 +166,7 @@ public class BluetoothLeService extends Service {
 
  * 특정 callback이 발생하면 적절한 broadcastUpdate()가 호출되고 action에 이를 전달한다.
  * data parsing은 Bluetooth HeartRate Measurement profile spec을 따라 동작
-``` 
+```java 
 private void broadcastUpdate(final String action) {
     final Intent intent = new Intent(action);
     sendBroadcast(intent);
@@ -206,7 +206,7 @@ private void broadcastUpdate(final String action,
 }
 ``` 
  * 이런 event들은 BroadcastReceiver에서 처리한다.
-``` 
+```java 
 // Handles various events fired by the Service.
 // ACTION_GATT_CONNECTED: connected to a GATT server.
 // ACTION_GATT_DISCONNECTED: disconnected from a GATT server.
@@ -242,7 +242,7 @@ private final BroadcastReceiver mGattUpdateReceiver = new BroadcastReceiver() {
  * Android app이 일단 GATT server에 연결되고 service를 discover하고나면 attribute를 읽고/쓰기가 가능하다.
  * 아래 코드는 server의 services와 char를 iterate해서 보여주는 UI 부분이다.
 
-``` 
+```java 
 public class DeviceControlActivity extends Activity {
     ...
     // Demonstrates how to iterate through the supported GATT
@@ -305,7 +305,7 @@ public class DeviceControlActivity extends Activity {
 ## GATT noti 받기
  * BLE app은 장치에서 특정 char 변경될 때 noti를 받는 것을 요청할 수 있따.
  * 아래 코드는 char에 대해서 noti 설정하는 방법으로 setCharacteristicNotification() method 사용
-```  
+```java  
 private BluetoothGatt mBluetoothGatt;
 BluetoothGattCharacteristic characteristic;
 boolean enabled;
@@ -318,7 +318,7 @@ descriptor.setValue(BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE);
 mBluetoothGatt.writeDescriptor(descriptor);
 ```  
  * 어떤 char를 위해 noti가 enable되고, 원격 장치에서 char 변경되면 onCharacteristicChange() callback이 호출된다.
-```  
+```java  
 @Override
 // Characteristic notification
 public void onCharacteristicChanged(BluetoothGatt gatt,
@@ -328,7 +328,7 @@ public void onCharacteristicChanged(BluetoothGatt gatt,
 ```   
 ## Client App 닫기
  * BLE 장치 사용을 마치면 close()를 호출한다.
-``` 
+```java 
 public void close() {
     if (mBluetoothGatt == null) {
         return;

@@ -11,19 +11,19 @@
 
 ## BLE Permission
  * BLE 허용
-``` 
+```xml
 <uses-permission android:name="android.permission.BLUETOOTH"/>
 <uses-permission android:name="android.permission.BLUETOOTH_ADMIN"/>
 ``` 
 
  * BLE 지원하는 장치만 동작하도록
-``` 
+```xml 
 <uses-feature android:name="android.hardware.bluetooth_le" android:required="true"/>
 ``` 
 
 ##  Setup
   * BluetoothAdapter
-``` 
+```java 
 // BT adapter를 초기화
 final BluetoothManager bluetoothManager =
         (BluetoothManager) getSystemService(Context.BLUETOOTH_SERVICE);

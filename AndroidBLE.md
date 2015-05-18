@@ -327,6 +327,16 @@ public void onCharacteristicChanged(BluetoothGatt gatt,
 }
 ```   
 ## Client App 닫기
+ * BLE 장치 사용을 마치면 close()를 호출한다.
+``` 
+public void close() {
+    if (mBluetoothGatt == null) {
+        return;
+    }
+    mBluetoothGatt.close();
+    mBluetoothGatt = null;
+}
+``` 
 
 ## 참고
  * https://developer.android.com/guide/topics/connectivity/bluetooth-le.html

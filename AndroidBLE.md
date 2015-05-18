@@ -75,5 +75,14 @@ public class DeviceScanActivity extends ListActivity {
 ...
 }
 ``` 
+
+## GATT Server에 연결
+
+## BLE Attribute 읽기
+
+## GATT noti 받기
+
+## Client App 닫기
+
 ## 참고
  * https://developer.android.com/guide/topics/connectivity/bluetooth-le.html

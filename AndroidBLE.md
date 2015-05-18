@@ -79,7 +79,7 @@ public class DeviceScanActivity extends ListActivity {
 ## GATT Server에 연결
  * device의 GATT server에 연결
   * connectGatt() 사용
-  * 
+
  * BLE 장치가 제공하는 GATT server에 연결하고 BluetoothGatt instance를 return
   * 이제 GATT client 동작이 가능하다.
   * Android app이 GATT clinet가 된다.
@@ -87,7 +87,7 @@ public class DeviceScanActivity extends ListActivity {
  * Android 예제 파일에서 DeviceControlActivity.java
   * GATT server 연결, 데이터 표시, GATT service와 char 표시
   * server입력에 따라서 BluetoothLeService와 통신한다. (Android BLE API를 통해서)
-'''
+``` 
 // A service that interacts with the BLE device via the Android BLE API.
 public class BluetoothLeService extends Service {
     private final static String TAG = BluetoothLeService.class.getSimpleName();
@@ -162,11 +162,11 @@ public class BluetoothLeService extends Service {
     };
 ...
 }
-'''  
+``` 
 
  * 특정 callback이 발생하면 적절한 broadcastUpdate()가 호출되고 action에 이를 전달한다.
  * data parsing은 Bluetooth HeartRate Measurement profile spec을 따라 동작
-'''
+``` 
 private void broadcastUpdate(final String action) {
     final Intent intent = new Intent(action);
     sendBroadcast(intent);
@@ -204,9 +204,9 @@ private void broadcastUpdate(final String action,
     }
     sendBroadcast(intent);
 }
-'''
+``` 
  * 이런 event들은 BroadcastReceiver에서 처리한다.
-'''
+``` 
 // Handles various events fired by the Service.
 // ACTION_GATT_CONNECTED: connected to a GATT server.
 // ACTION_GATT_DISCONNECTED: disconnected from a GATT server.
@@ -236,7 +236,7 @@ private final BroadcastReceiver mGattUpdateReceiver = new BroadcastReceiver() {
         }
     }
 };
-'''
+``` 
 
 ## BLE Attribute 읽기
 

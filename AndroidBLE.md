@@ -303,7 +303,29 @@ public class DeviceControlActivity extends Activity {
 ``` 
 
 ## GATT noti 받기
-
+ * BLE app은 장치에서 특정 char 변경될 때 noti를 받는 것을 요청할 수 있따.
+ * 아래 코드는 char에 대해서 noti 설정하는 방법으로 setCharacteristicNotification() method 사용
+```  
+private BluetoothGatt mBluetoothGatt;
+BluetoothGattCharacteristic characteristic;
+boolean enabled;
+...
+mBluetoothGatt.setCharacteristicNotification(characteristic, enabled);
+...
+BluetoothGattDescriptor descriptor = characteristic.getDescriptor(
+        UUID.fromString(SampleGattAttributes.CLIENT_CHARACTERISTIC_CONFIG));
+descriptor.setValue(BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE);
+mBluetoothGatt.writeDescriptor(descriptor);
+```  
+ * 어떤 char를 위해 noti가 enable되고, 원격 장치에서 char 변경되면 onCharacteristicChange() callback이 호출된다.
+```  
+@Override
+// Characteristic notification
+public void onCharacteristicChanged(BluetoothGatt gatt,
+        BluetoothGattCharacteristic characteristic) {
+    broadcastUpdate(ACTION_DATA_AVAILABLE, characteristic);
+}
+```   
 ## Client App 닫기
 
 ## 참고

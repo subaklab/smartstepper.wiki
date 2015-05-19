@@ -17,14 +17,13 @@ RX 패킷 Sequence
  - [Introduction to S110 SoftDevice](https://devzone.nordicsemi.com/documentation/nrf51/4.4.1/Introduction_to_the_S110_SoftDevice_v1.0.pdf)
  - [Creating Bluetooth® Low Energy Applications Using nRF51822](https://www.nordicsemi.com/eng/nordic/download_resource/24020/3/2066803)
 
-### S110 구조
+### S110 시스템 구조
 
 ![](https://i.imgur.com/NrBQK8T.png)
 
+특성: 
  - Bluetooth Core Specification에서 정한 스펙에 따라 API를 모델링.
  - Event Driven 구조: SVC(Supervisor Calls) handler를 사용
-   - SVC: 특권이 있는 명령을 콜하기 위해서 사용
-   - SVC 콜이 되면 기본 레지스터(R0..R3 R12 LR PC xPSR)이 스택에 저장이 된다.
 
 ### S110 코드 분석
 
@@ -38,11 +37,15 @@ ble_gatts.h
 l2xx.h
 ```
 
-#### SVC 
+#### S110 and SVC (Supervisor Calls)
 
-이벤트가 발생하면 SVC에 등록된 함수가 실행이 되는구조. 
+S110은 BLE 이벤트가 발생하면 SVC에 등록된 함수가 실행이 되는구조. 
 
-SVCALL svc에 함수 등록 하기 
+SVC?
+   - SVC: 특권이 있는 명령을 콜하기 위해서 사용
+   - SVC 콜이 되면 기본 레지스터(R0..R3 R12 LR PC xPSR)이 스택에 저장이 된다.
+   
+##### SVCALL SVC에 함수 등록 하기 
 
 ```
 SVCALL(SD_BLE_GAP_RSSI_START, uint32_t, sd_ble_gap_rssi_start(uint16_t conn_handle));

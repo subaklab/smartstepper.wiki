@@ -11,12 +11,12 @@ RX Sequence
 
 ## S110 (BLE Software Stack)
 
- - Radio 주변장치 위에 S110SoftDevice 사용
+ - BLE를 사용하기ㅇ 위해서 Radio장치 위에 SoftDevice(S110)을 구성.
 
 참고:
 
  - [S110 nRF51822 SoftDevice Specification v1.1](https://www.nordicsemi.com/eng/nordic/download_resource/20338/7/85997645)
- - [Introduction to S110 SoftDevice)[https://devzone.nordicsemi.com/documentation/nrf51/4.4.1/Introduction_to_the_S110_SoftDevice_v1.0.pdf]
+ - [Introduction to S110 SoftDevice][https://devzone.nordicsemi.com/documentation/nrf51/4.4.1/Introduction_to_the_S110_SoftDevice_v1.0.pdf]
  - [Creating Bluetooth® Low Energy Applications Using nRF51822](https://www.nordicsemi.com/eng/nordic/download_resource/24020/3/2066803)
 
 ### S110 구조
@@ -28,25 +28,23 @@ RX Sequence
    - SVC: 특권이 있는 명령을 콜하기 위해서 사용
    - SVC 콜이 되면 기본 레지스터(R0..R3 R12 LR PC xPSR)이 스택에 저장이 된다.
 
-### S110 초기화
-
-![](https://i.imgur.com/xRpGERa.png)
-
- 1. sd_softdevice_enable(clock, assert_handler);
- 2. sd_nvic_EnableIRQ(SD_EVENT_IRQn)
-
-
-### s110 코드 분석
+### S110 코드 분석
 
 ```
 ble.h      : 기본 자료구조. (설정값, 이벤트 자료구조, )
 ble_gap.h  : Generric Access Profile (연결, Advertising 관련 자료구조, 이벤트
 자료구조, SVC에 함수 등록)
+ble_gatt.h
+ble_gattc.h
+ble_gatts.h
+l2xx.h
 ```
+
+### SVC 
 
 이벤트가 발생하면 SVC에 등록된 함수가 실행이 되는구조. 
 
-SVCALL svc에 함수 등록 
+SVCALL svc에 함수 등록 하기 
 
 ```
 SVCALL(SD_BLE_GAP_RSSI_START, uint32_t, sd_ble_gap_rssi_start(uint16_t conn_handle));
@@ -64,13 +62,13 @@ https://developer.nordicsemi.com/nRF51_SDK/nRF51_SDK_v8.x.x/doc/8.0.0/s110/html/
 
 
 ### 버퍼관리
+
 .. 추가 필요
 BLE_EVT_TX_COMPLETE 
 
-### s110 메모리 사용
+### s110 메모리 레이아웃
 
 ![](https://i.imgur.com/Lzpobks.png)
-
 
 ----
 

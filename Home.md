@@ -55,6 +55,7 @@
  * Paring(Advertizing, Broadcast, Paring,)
  * 연결 가능 장치 수
  * Power management (sleep여부, wakeup, 사용가능한 resource)
+ * Message Sequence Chart 그리기
  * Biz logic
 
 ***

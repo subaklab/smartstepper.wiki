@@ -9,7 +9,7 @@ TX Sequence
 RX Sequence
 ![Radio Receive Sequence](https://i.imgur.com/VnY5bb0.png)
 
-## BLE
+## S110 (BLE)
 
  - Radio 주변장치 위에 S110SoftDevice 사용
 
@@ -74,7 +74,7 @@ BLE_EVT_TX_COMPLETE
 
 ----
 
-# Button Led Service 코드 분석
+## S110  예제(Button Led Service) 코드 분석
 
 https://github.com/NordicSemiconductor/nrf51-ble-app-lbs/blob/master/main.c
 
@@ -96,12 +96,12 @@ Main init:
     a low-power state until one of a number of events occurs.
 
 BLE Stack init:
-    SOFTDEVICE_HANDLER_INIT()
-    sd_ble_enable()
+    SOFTDEVICE_HANDLER_INIT() // Initialize the SoftDevice handler module
+    sd_ble_enable() // Enable BLE stack 
     sd_ble_gap_address_get()
     sd_ble_gap_address_set()
-    softdevice_ble_evt_handler_set() // subscribe on ble event handler
-    softdevice_sys_evt_handler_set()
+    softdevice_ble_evt_handler_set() // Register with the SoftDevice handler(on_ble_evt) module for BLE events.
+    softdevice_sys_evt_handler_set() // Register with the SoftDevice handler(sys_evt_dispatch) module for System (SOC) events.
 
 Gap init:
     BLE_GAP_CONN_SEC_MODE_SET_OPEN()
@@ -165,7 +165,16 @@ Handles all events from the BLE stack that are of interest to this module.
             on_write(p_lbs, p_ble_evt);
             break;
 
+////
+
+On Sys Event Handler:
+
+sys_evt_dispatch()
+    pstorage_sys_event_handler(sys_evt); // Handles Flash Access Result Events. 
+
 ```
+
+
 
 ## 서비스 만들기 (ble_lbs.c)
 
@@ -252,3 +261,4 @@ https://developer.nordicsemi.com/nRF51_SDK/nRF51_SDK_v8.x.x/doc/8.0.0/s110/html/
  - ble ios코드: https://github.com/hirokuma/nrf51822_templete/blob/master/ble_ios.c
   - nrf51822 http://bril-tech.blogspot.jp/2014/05/bluetoothsmartmbed-1.html
   - http://yegang.hatenablog.com/archive/category/BLEを使う
+ 

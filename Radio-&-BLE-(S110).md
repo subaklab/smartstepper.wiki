@@ -9,7 +9,7 @@ TX Sequence
 RX Sequence
 ![Radio Receive Sequence](https://i.imgur.com/VnY5bb0.png)
 
-## S110 (BLE)
+## S110 (BLE Software Stack)
 
  - Radio 주변장치 위에 S110SoftDevice 사용
 

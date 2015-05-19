@@ -13,20 +13,20 @@
   * connect 시에 해당 서비스에 대한 BluetoothGattCallback을 등록시킨다.
   * mBluetoothGatt.writeCharacteristic(ch);
    * 이에 대한 응답으로 onCharacteristicWrite가 호출. success/fail에 따른 처리
-    public void onCharacteristicWrite(BluetoothGatt gatt, BluetoothGattCharacteristic characteristic, int status) {
-            String deviceName = gatt.getDevice().getName();
-            String serviceName = BleNamesResolver.resolveServiceName(characteristic.getService().getUuid().toString().toLowerCase(Locale.getDefault()));
 ```java 
-            String charName = BleNamesResolver.resolveCharacteristicName(characteristic.getUuid().toString().toLowerCase(Locale.getDefault()));
-            String description = "Device: " + deviceName + " Service: " + serviceName + " Characteristic: " + charName;
+public void onCharacteristicWrite(BluetoothGatt gatt, BluetoothGattCharacteristic characteristic, int status) {
+    String deviceName = gatt.getDevice().getName();
+    String serviceName = BleNamesResolver.resolveServiceName(characteristic.getService().getUuid().toString().toLowerCase(Locale.getDefault()));
+    String charName = BleNamesResolver.resolveCharacteristicName(characteristic.getUuid().toString().toLowerCase(Locale.getDefault()));
+    String description = "Device: " + deviceName + " Service: " + serviceName + " Characteristic: " + charName;
 
-            // we got response regarding our request to write new value to the characteristic
-            // let see if it failed or not
-            if(status == BluetoothGatt.GATT_SUCCESS) {
-                mUiCallback.uiSuccessfulWrite(mBluetoothGatt, mBluetoothDevice, mBluetoothSelectedService, characteristic, description);
-            }
-            else {
-                mUiCallback.uiFailedWrite(mBluetoothGatt, mBluetoothDevice, mBluetoothSelectedService, characteristic, description + " STATUS = " + status);
-            }
-        };
+    // we got response regarding our request to write new value to the characteristic
+    // let see if it failed or not
+    if(status == BluetoothGatt.GATT_SUCCESS) {
+        mUiCallback.uiSuccessfulWrite(mBluetoothGatt, mBluetoothDevice, mBluetoothSelectedService, characteristic, description);
+    }
+    else {
+            mUiCallback.uiFailedWrite(mBluetoothGatt, mBluetoothDevice, mBluetoothSelectedService, characteristic, description + " STATUS = " + status);
+    }
+};
 ``` 

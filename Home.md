@@ -35,6 +35,28 @@
     - [[nRF51 SDK V6.1|https://developer.nordicsemi.com/nRF51_SDK/nRF51_SDK_v6.x.x/nrf51_sdk_v6_1_0_b2ec2e6.zip]]
     - [[S110 SoftDevice v7.0|https://www.nordicsemi.com/eng/Products/Bluetooth-Smart-Bluetooth-low-energy/nRF51822-Evaluation-Kit]]
 
+## 개발시 고려사항
+자주 사용하는 시나리오
+ 1. Device        ->            Android
+  5초마다 온도를 측정             화면에 표시
+ 2. Android       ->        Device
+  버튼으로 LED TurnOn/Off        켜고/끄기
+ 3. Device        ->           Android
+   잠금장치 상태 알림              화면에 상태 표시
+
+정의해야할 것들
+ * UUID
+  * Char
+   * Attribute (Permission)
+ * Timer/Scheduler (Device)
+ * Security
+ * Timer period
+ * UART, GPIO, SPI, I2C...
+ * Paring(Advertizing, Broadcast, Paring,)
+ * 연결 가능 장치 수
+ * Power management (sleep여부, wakeup, 사용가능한 resource)
+ * Biz logic
+
 ***
  
 - [[작업일지|WorkDiary]]

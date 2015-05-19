@@ -1,4 +1,4 @@
-# Radio 
+# Radio
 
 구성
 ![Radio Block Diagram](https://i.imgur.com/JI7guo8.png)
@@ -70,3 +70,185 @@ BLE_EVT_TX_COMPLETE
 ### s110 메모리 사용
 
 ![](https://i.imgur.com/Lzpobks.png)
+
+
+----
+
+# Button Led Service 코드 분석
+
+https://github.com/NordicSemiconductor/nrf51-ble-app-lbs/blob/master/main.c
+
+## 어플리케이션 (main.c)
+
+```
+Main init:
+    Init Periperal() // timer, gpio ...
+    BLE Stack init()
+    Gap init()
+    Services init() // lbs service init
+    Advertising init()
+    Connection Parameters init()
+    Security Parameters init()
+    Advertising start()
+    while (1):
+        process execute()
+        sd_app_evt_wait() // power manage.  Wait For Event that permits the processor to enter
+    a low-power state until one of a number of events occurs.
+
+BLE Stack init:
+    SOFTDEVICE_HANDLER_INIT()
+    sd_ble_enable()
+    sd_ble_gap_address_get()
+    sd_ble_gap_address_set()
+    softdevice_ble_evt_handler_set() // subscribe on ble event handler
+    softdevice_sys_evt_handler_set()
+
+Gap init:
+    BLE_GAP_CONN_SEC_MODE_SET_OPEN()
+    sd_ble_gap_device_name_set()
+    sd_ble_gap_ppcp_set()
+
+Service init:
+    Custom service init() // lbs service 
+
+Advertising init:
+    ble_advdata_set()
+
+Connection Parameters init:
+    ble_conn_params_init()
+
+Security Parameters init:
+    set m_sec_params;
+
+Advertising start:
+    sd_ble_gap_adv_start()
+
+On Ble Event Handler: 
+이벤트가 발생하면 등록된 이벤트 디스패쳐에서 다음 1, 2, 3을 실행한다. 
+
+1. on_ble_evt() // Function for handling the Application's BLE Stack events.
+    switch ble_gap_event_id:
+        case BLE_GAP_EVT_CONNECTED: // Connection established.
+        case BLE_GAP_EVT_DISCONNECTED: // Disconnected from peer.
+        case BLE_GAP_EVT_SEC_PARAMS_REQUEST: // Request to provide security parameters.
+        case BLE_GATTS_EVT_SYS_ATTR_MISSING: // A persistent system attribute access is pending, awaiting a sd_ble_gatts_sys_attr_set().
+        case BLE_GAP_EVT_AUTH_STATUS: // Authentication procedure completed with status.
+        case BLE_GAP_EVT_SEC_INFO_REQUEST: // Request to provide security information.
+        case BLE_GAP_EVT_TIMEOUT: // Timeout expired.
+
+2. ble_conn_params_on_ble_evt() // Connection event handler
+Handles all events from the BLE stack that are of interest to this module.
+
+    switch (p_ble_evt->header.evt_id)
+        case BLE_GAP_EVT_CONNECTED:
+            on_connect(p_ble_evt);
+            break;
+        case BLE_GAP_EVT_DISCONNECTED:
+            on_disconnect(p_ble_evt);
+            break;
+        case BLE_GATTS_EVT_WRITE:
+            on_write(p_ble_evt);
+            break;
+        case BLE_GAP_EVT_CONN_PARAM_UPDATE:
+            on_conn_params_update(p_ble_evt);
+
+3. ble_lbs_on_ble_evt() // Service event handler
+
+    switch (p_ble_evt->header.evt_id)
+        case BLE_GAP_EVT_CONNECTED:
+            on_connect(p_lbs, p_ble_evt);
+            break;
+        case BLE_GAP_EVT_DISCONNECTED:
+            on_disconnect(p_lbs, p_ble_evt);
+            break;
+        case BLE_GATTS_EVT_WRITE:
+            on_write(p_lbs, p_ble_evt);
+            break;
+
+```
+
+## 서비스 만들기 (ble_lbs.c)
+
+1. 서비스 구조체 구성. 
+
+```
+typedef struct ble_lbs_s
+{
+    uint16_t                    service_handle;
+    ble_gatts_char_handles_t    led_char_handles;
+    ble_gatts_char_handles_t    button_char_handles;
+    uint8_t                     uuid_type;
+    uint16_t                    conn_handle;
+    ble_lbs_led_write_handler_t led_write_handler;
+} ble_lbs_t;
+```
+
+2. 서비스 초기화  (main.c에서 실행)
+
+```
+ble_lbs_init(ble_lbs_t * p_lbs, const ble_lbs_init_t * p_lbs_init)
+    Initialize service structure; init connection handler and service handler.
+    sd_ble_uuid_vs_add() // Add a Vendor Specific UUID
+    sd_ble_gatts_service_add() // Add a service
+    Add characteristic
+     - button_char_add
+     - led_char_add
+```
+
+2-1 characteristic 등록 자세히
+```
+Add characteristic:
+
+ LED characteristic:
+
+   Set permission
+     BLE_GAP_CONN_SEC_MODE_SET_OPEN() //read
+     BLE_GAP_CONN_SEC_MODE_SET_OPEN() //write
+   Set Characteristic metadata
+   Set Attribute metadata
+   Set Attribute 
+   sd_ble_gatts_characteristic_add // service_handler, Characteristic_md,  Attribute, button_handler
+
+ Button characteristic:
+   Set permission
+     BLE_GAP_CONN_SEC_MODE_SET_OPEN() //read
+     BLE_GAP_CONN_SEC_MODE_SET_NO_ACCESS() //write   
+   Set Characteristic metadata
+   Set Attribute metadata
+   Set Attribute 
+   sd_ble_gatts_characteristic_add // service_handler, Characteristic_md, Attribute, button_handler
+```
+
+3. LED 이벤트 실행 흐름
+ble_lbs_init 서비스 초기화 할때, p_lbs_init 인자로 led 이벤트 핸들러 등록한다. 
+버튼은 등록하지 않는다.
+ble 클라이언트가 LED 이벤트 데이터를 보내면, 등록한 led 이벤트 핸들러를 실행한다.
+
+4. 버튼 이벤트 실행 흐름 (main.c 에서 실행)
+gpio 인터럽트로 버튼 이벤트가 발생하면, ```sd_ble_gatts_hvx() // Handle Value Confirmation.``` 콜하여 ble 클라이언트에 버튼 이벤트 데이터를 보낸다. 
+
+----
+
+## BLE 이벤트 처리는 어떻게 해야하나?
+ 
+-> 프로파일 종류에 따라서 메시지 메세지 시퀀스 차트 를 읽어보고 코딩한다.
+
+자주 사용하는것을 모아야 겠다. 
+
+## GAP Pairing: Just works
+
+https://developer.nordicsemi.com/nRF51_SDK/nRF51_SDK_v8.x.x/doc/8.0.0/s110/html/a00883.html
+
+![](https://developer.nordicsemi.com/nRF51_SDK/nRF51_SDK_v8.x.x/doc/8.0.0/s110/html/msc_inline_mscgraph_8.png)
+
+## Interrupt-driven Event Retrieval
+
+https://developer.nordicsemi.com/nRF51_SDK/nRF51_SDK_v8.x.x/doc/8.0.0/s110/html/a00874.html
+
+![](https://developer.nordicsemi.com/nRF51_SDK/nRF51_SDK_v8.x.x/doc/8.0.0/s110/html/msc_inline_mscgraph_1.png)
+
+# 참고: 
+ - bluez: http://hiro99ma.blogspot.kr/search/label/ble
+ - ble ios코드: https://github.com/hirokuma/nrf51822_templete/blob/master/ble_ios.c
+  - nrf51822 http://bril-tech.blogspot.jp/2014/05/bluetoothsmartmbed-1.html
+  - http://yegang.hatenablog.com/archive/category/BLEを使う

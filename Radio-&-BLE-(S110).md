@@ -1,20 +1,18 @@
 # Radio
 
-구성
+하드웨어 구성
 ![Radio Block Diagram](https://i.imgur.com/JI7guo8.png)
 
-TX Sequence 
+TX 패킷 Sequence 
 ![Radio Transmit Sequence](https://i.imgur.com/KTfl4s7.png)
 
-RX Sequence
+RX 패킷 Sequence
 ![Radio Receive Sequence](https://i.imgur.com/VnY5bb0.png)
 
 ## S110 (BLE Software Stack)
-
  - BLE를 사용하기 위해서 Radio장치 위에 SoftDevice(S110)을 구성.
 
 참고:
-
  - [S110 nRF51822 SoftDevice Specification v1.1](https://www.nordicsemi.com/eng/nordic/download_resource/20338/7/85997645)
  - [Introduction to S110 SoftDevice](https://devzone.nordicsemi.com/documentation/nrf51/4.4.1/Introduction_to_the_S110_SoftDevice_v1.0.pdf)
  - [Creating Bluetooth® Low Energy Applications Using nRF51822](https://www.nordicsemi.com/eng/nordic/download_resource/24020/3/2066803)
@@ -40,7 +38,7 @@ ble_gatts.h
 l2xx.h
 ```
 
-### SVC 
+#### SVC 
 
 이벤트가 발생하면 SVC에 등록된 함수가 실행이 되는구조. 
 
@@ -66,13 +64,13 @@ https://developer.nordicsemi.com/nRF51_SDK/nRF51_SDK_v8.x.x/doc/8.0.0/s110/html/
 .. 추가 필요
 BLE_EVT_TX_COMPLETE 
 
-### s110 메모리 레이아웃
+### S110 메모리 레이아웃
 
 ![](https://i.imgur.com/Lzpobks.png)
 
 ----
 
-## S110  예제(Button Led Service) 코드 분석
+## S110 예제(Button Led Service) 코드 분석
 
 https://github.com/NordicSemiconductor/nrf51-ble-app-lbs/blob/master/main.c
 
@@ -174,6 +172,8 @@ sys_evt_dispatch()
 
 
 ## 서비스 만들기 (ble_lbs.c)
+
+https://github.com/NordicSemiconductor/nrf51-ble-app-lbs/blob/master/ble_lbs.c
 
 ### 1. 서비스 구조체 구성. 
 

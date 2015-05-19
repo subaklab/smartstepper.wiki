@@ -11,12 +11,12 @@ RX Sequence
 
 ## S110 (BLE Software Stack)
 
- - BLE를 사용하기ㅇ 위해서 Radio장치 위에 SoftDevice(S110)을 구성.
+ - BLE를 사용하기 위해서 Radio장치 위에 SoftDevice(S110)을 구성.
 
 참고:
 
  - [S110 nRF51822 SoftDevice Specification v1.1](https://www.nordicsemi.com/eng/nordic/download_resource/20338/7/85997645)
- - [Introduction to S110 SoftDevice][https://devzone.nordicsemi.com/documentation/nrf51/4.4.1/Introduction_to_the_S110_SoftDevice_v1.0.pdf]
+ - [Introduction to S110 SoftDevice](https://devzone.nordicsemi.com/documentation/nrf51/4.4.1/Introduction_to_the_S110_SoftDevice_v1.0.pdf)
  - [Creating Bluetooth® Low Energy Applications Using nRF51822](https://www.nordicsemi.com/eng/nordic/download_resource/24020/3/2066803)
 
 ### S110 구조

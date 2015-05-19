@@ -78,7 +78,7 @@ BLE_EVT_TX_COMPLETE
 
 https://github.com/NordicSemiconductor/nrf51-ble-app-lbs/blob/master/main.c
 
-## 어플리케이션 (main.c)
+### 어플리케이션 (main.c)
 
 ```
 Main init:
@@ -175,10 +175,9 @@ sys_evt_dispatch()
 ```
 
 
-
 ## 서비스 만들기 (ble_lbs.c)
 
-1. 서비스 구조체 구성. 
+### 1. 서비스 구조체 구성. 
 
 ```
 typedef struct ble_lbs_s
@@ -192,7 +191,7 @@ typedef struct ble_lbs_s
 } ble_lbs_t;
 ```
 
-2. 서비스 초기화  (main.c에서 실행)
+### 2. 서비스 초기화  (main.c에서 실행)
 
 ```
 ble_lbs_init(ble_lbs_t * p_lbs, const ble_lbs_init_t * p_lbs_init)
@@ -228,12 +227,12 @@ Add characteristic:
    sd_ble_gatts_characteristic_add // service_handler, Characteristic_md, Attribute, button_handler
 ```
 
-3. LED 이벤트 실행 흐름
+### 3. LED 이벤트 실행 흐름
 ble_lbs_init 서비스 초기화 할때, p_lbs_init 인자로 led 이벤트 핸들러 등록한다. 
 버튼은 등록하지 않는다.
 ble 클라이언트가 LED 이벤트 데이터를 보내면, 등록한 led 이벤트 핸들러를 실행한다.
 
-4. 버튼 이벤트 실행 흐름 (main.c 에서 실행)
+### 4. 버튼 이벤트 실행 흐름 (main.c 에서 실행)
 gpio 인터럽트로 버튼 이벤트가 발생하면, ```sd_ble_gatts_hvx() // Handle Value Confirmation.``` 콜하여 ble 클라이언트에 버튼 이벤트 데이터를 보낸다. 
 
 ----
@@ -261,4 +260,3 @@ https://developer.nordicsemi.com/nRF51_SDK/nRF51_SDK_v8.x.x/doc/8.0.0/s110/html/
  - ble ios코드: https://github.com/hirokuma/nrf51822_templete/blob/master/ble_ios.c
   - nrf51822 http://bril-tech.blogspot.jp/2014/05/bluetoothsmartmbed-1.html
   - http://yegang.hatenablog.com/archive/category/BLEを使う
- 

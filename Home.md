@@ -43,7 +43,8 @@
   버튼으로 LED TurnOn/Off        켜고/끄기
  3. Device        ->           Android
    잠금장치 상태 알림              화면에 상태 표시
-
+ 4. Device        ->          Android
+   기존 HeartRate Profile 이용
 정의해야할 것들
  * UUID
   * Char

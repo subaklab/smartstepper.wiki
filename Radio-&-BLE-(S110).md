@@ -180,6 +180,8 @@ sys_evt_dispatch()
 
 https://github.com/NordicSemiconductor/nrf51-ble-app-lbs/blob/master/ble_lbs.c
 
+[ble_lbs 해석](http://htmlpreview.github.io/?https://github.com/subaklab/smartstepper/create/master/ble_app_bleexample/annotated-source/ble_lbs.html)
+
 ### 1. 서비스 구조체 구성. 
 
 ```

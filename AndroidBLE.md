@@ -337,6 +337,11 @@ public void close() {
     mBluetoothGatt = null;
 }
 ``` 
-
+## char 쓰기
+'''Java
+gatt = mBleWrapper.getGatt();
+c = gatt.getService(lbsSrv).getCharacteristic(lbsLED);
+mBleWrapper.writeDataToCharacteristic(c, new byte[] { 0x00 }); //0x01
+'''
 ## 참고
  * https://developer.android.com/guide/topics/connectivity/bluetooth-le.html

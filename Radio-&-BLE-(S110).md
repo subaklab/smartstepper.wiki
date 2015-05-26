@@ -77,6 +77,8 @@ BLE_EVT_TX_COMPLETE
 
 https://github.com/NordicSemiconductor/nrf51-ble-app-lbs/blob/master/main.c
 
+[main.c 해설](http://htmlpreview.github.io/?https://github.com/subaklab/smartstepper/blob/master/ble_app_bleexample/annotated-source/main.html)
+
 ### 어플리케이션 (main.c)
 
 ```

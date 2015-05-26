@@ -343,5 +343,17 @@ gatt = mBleWrapper.getGatt();
 c = gatt.getService(lbsSrv).getCharacteristic(lbsLED);
 mBleWrapper.writeDataToCharacteristic(c, new byte[] { 0x00 }); //0x01
 '''
+'''Java
+public void writeDataToCharacteristic(final BluetoothGattCharacteristic ch, final byte[] dataToWrite) {
+    	if (mBluetoothAdapter == null || mBluetoothGatt == null || ch == null) {
+			return;
+	}
+    	
+    	// first set it locally....
+    	ch.setValue(dataToWrite);
+    	// ... and then "commit" changes to the peripheral
+    	mBluetoothGatt.writeCharacteristic(ch);
+}
+'''
 ## 참고
  * https://developer.android.com/guide/topics/connectivity/bluetooth-le.html
